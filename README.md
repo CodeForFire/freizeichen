@@ -100,6 +100,9 @@ deshalb als fremde Eingabe:
 
 Sicherheitslücken bitte vertraulich melden – siehe [SECURITY.md](SECURITY.md).
 
+Freizeichen speichert keine gewählten Nummern und sendet nichts ins Internet – siehe
+[PRIVACY.md](PRIVACY.md).
+
 ## Fehlerbehebung
 
 <img src="docs/screenshots/dial-timeout.png" width="420" align="right" alt="Telefon antwortet nicht. Bluetooth am Telefon eingeschaltet? Ist es mit diesem PC als Audiogerät verbunden, diese Verbindung trennen." />
