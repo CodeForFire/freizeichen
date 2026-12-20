@@ -18,7 +18,7 @@ internal sealed partial class MacTelHandlerRegistration : ITelHandlerRegistratio
 
     public bool IsDefaultHandler()
     {
-        var scheme = CFStringCreateWithCString(IntPtr.Zero, "tel", Utf8);
+        var scheme = CFStringCreateWithCString(nint.Zero, "tel", Utf8);
         try
         {
             var handler = LSCopyDefaultHandlerForURLScheme(scheme);
@@ -39,8 +39,8 @@ internal sealed partial class MacTelHandlerRegistration : ITelHandlerRegistratio
 
     public Task MakeDefaultAsync(CancellationToken cancellationToken = default)
     {
-        var scheme = CFStringCreateWithCString(IntPtr.Zero, "tel", Utf8);
-        var bundle = CFStringCreateWithCString(IntPtr.Zero, BundleId, Utf8);
+        var scheme = CFStringCreateWithCString(nint.Zero, "tel", Utf8);
+        var bundle = CFStringCreateWithCString(nint.Zero, BundleId, Utf8);
         try
         {
             var status = LSSetDefaultHandlerForURLScheme(scheme, bundle);
@@ -55,9 +55,9 @@ internal sealed partial class MacTelHandlerRegistration : ITelHandlerRegistratio
         }
     }
 
-    private static string? ToManaged(IntPtr text)
+    private static string? ToManaged(nint text)
     {
-        if (text == IntPtr.Zero)
+        if (text == nint.Zero)
         {
             return null;
         }
@@ -68,27 +68,27 @@ internal sealed partial class MacTelHandlerRegistration : ITelHandlerRegistratio
             : null;
     }
 
-    private static void Release(IntPtr reference)
+    private static void Release(nint reference)
     {
-        if (reference != IntPtr.Zero)
+        if (reference != nint.Zero)
         {
             CFRelease(reference);
         }
     }
 
     [LibraryImport(CoreFoundation, StringMarshalling = StringMarshalling.Utf8)]
-    private static partial IntPtr CFStringCreateWithCString(IntPtr allocator, string text, uint encoding);
+    private static partial nint CFStringCreateWithCString(nint allocator, string text, uint encoding);
 
     [LibraryImport(CoreFoundation)]
     [return: MarshalAs(UnmanagedType.U1)]
-    private static partial bool CFStringGetCString(IntPtr text, [Out] byte[] buffer, nint bufferSize, uint encoding);
+    private static partial bool CFStringGetCString(nint text, [Out] byte[] buffer, nint bufferSize, uint encoding);
 
     [LibraryImport(CoreFoundation)]
-    private static partial void CFRelease(IntPtr reference);
+    private static partial void CFRelease(nint reference);
 
     [LibraryImport(CoreServices)]
-    private static partial IntPtr LSCopyDefaultHandlerForURLScheme(IntPtr scheme);
+    private static partial nint LSCopyDefaultHandlerForURLScheme(nint scheme);
 
     [LibraryImport(CoreServices)]
-    private static partial int LSSetDefaultHandlerForURLScheme(IntPtr scheme, IntPtr bundleId);
+    private static partial int LSSetDefaultHandlerForURLScheme(nint scheme, nint bundleId);
 }

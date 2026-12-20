@@ -40,10 +40,13 @@ public sealed class SerialPorts : IAtChannelFactory
                 && !p.EndsWith("debug-console", StringComparison.Ordinal));
         }
 
-        return [.. ports
-            .OrderBy(p => p.Contains("rfcomm", StringComparison.Ordinal) ? 0 : 1)
-            .ThenBy(p => p.TrimEnd("0123456789".ToCharArray()), StringComparer.Ordinal)
-            .ThenBy(TrailingNumber)];
+        return
+        [
+            .. ports
+                .OrderBy(p => p.Contains("rfcomm", StringComparison.Ordinal) ? 0 : 1)
+                .ThenBy(p => p.TrimEnd("0123456789".ToCharArray()), StringComparer.Ordinal)
+                .ThenBy(TrailingNumber),
+        ];
     }
 
     /// <returns>Why the port did not open, or <c>null</c> for an exception that is not about the port.</returns>
