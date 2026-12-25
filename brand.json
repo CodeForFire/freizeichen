@@ -23,6 +23,8 @@
     { "from": "dist/icons/freizeichen/icon-64.png", "to": "packaging/linux/icons/icon-64.png" },
     { "from": "dist/icons/freizeichen/icon-128.png", "to": "packaging/linux/icons/icon-128.png" },
     { "from": "dist/icons/freizeichen/icon-256.png", "to": "packaging/linux/icons/icon-256.png" },
-    { "from": "dist/icons/freizeichen/icon-512.png", "to": "packaging/linux/icons/icon-512.png" }
+    { "from": "dist/icons/freizeichen/icon-512.png", "to": "packaging/linux/icons/icon-512.png" },
+    { "from": "dist/icons/freizeichen/icon-128.png", "to": "src/Freizeichen.App/Assets/icon-128.png" },
+    { "from": "dist/logo/favicon-180.png", "to": "src/Freizeichen.App/Assets/helmet.png" }
   ]
 }

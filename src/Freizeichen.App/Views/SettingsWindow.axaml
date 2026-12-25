@@ -20,8 +20,15 @@
     <Border DockPanel.Dock="Top" Height="3" Background="{StaticResource SignalGradientBrush}" />
 
     <StackPanel Margin="24,20,24,24" Spacing="10">
-      <TextBlock Classes="display" Text="Freizeichen" />
-      <TextBlock Classes="secondary" Text="Wählt tel:-Links über ein Bluetooth-Telefon." />
+      <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+        <Image x:Name="AppIcon" Source="/Assets/icon-128.png" Width="40" Height="40" VerticalAlignment="Center"
+               RenderOptions.BitmapInterpolationMode="HighQuality"
+               AutomationProperties.AccessibilityView="Raw" />
+        <StackPanel Grid.Column="1" Spacing="4">
+          <TextBlock Classes="display" Text="Freizeichen" />
+          <TextBlock Classes="secondary" Text="Wählt tel:-Links über ein Bluetooth-Telefon." />
+        </StackPanel>
+      </Grid>
 
       <TextBlock Classes="overline" Text="TELEFON" />
       <TextBlock Classes="secondary" Text="Das Telefon per Bluetooth mit diesem PC koppeln – nicht als Audiogerät verbinden. Sein Port erscheint dann hier." />
@@ -65,6 +72,16 @@
       <ProgressBar IsIndeterminate="True" IsVisible="{Binding IsBusy}" Margin="0,8,0,0" />
       <TextBlock x:Name="StatusText" Classes="status" Classes.error="{Binding IsError}"
                  Text="{Binding Status}" Margin="0,8,0,0" />
+
+      <!-- The helmet is the logo of CodeForFire, not of the app. -->
+      <Border Height="1" Background="{StaticResource HairlineBrush}" />
+      <StackPanel Orientation="Horizontal" Spacing="8">
+        <Image x:Name="BrandHelmet" Source="/Assets/helmet.png" Width="24" Height="24"
+               RenderOptions.BitmapInterpolationMode="HighQuality"
+               AutomationProperties.AccessibilityView="Raw" />
+        <TextBlock x:Name="BrandText" Classes="secondary" Text="Ein Projekt von CodeForFire"
+                   FontSize="{StaticResource FontSizeSmall}" VerticalAlignment="Center" />
+      </StackPanel>
     </StackPanel>
   </DockPanel>
 </Window>

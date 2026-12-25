@@ -1,3 +1,4 @@
+using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Headless.XUnit;
@@ -7,6 +8,7 @@ using Freizeichen.App.Views;
 using Freizeichen.AppLogic.Tests;
 using Freizeichen.AppLogic.ViewModels;
 using Freizeichen.Domain;
+using Freizeichen.Modem;
 
 namespace Freizeichen.App.Tests;
 
@@ -92,5 +94,57 @@ public sealed class SettingsWindowTests
             Assert.Equal(label, name, ignoreCase: true);
             Assert.NotEqual(label, name);
         });
+    }
+
+    [AvaloniaFact]
+    public void Shows_its_own_icon_and_who_makes_it()
+    {
+        var window = Open();
+
+        Assert.NotNull(window.FindControl<Image>("AppIcon")?.Source);
+        Assert.NotNull(window.FindControl<Image>("BrandHelmet")?.Source);
+        Assert.Equal("Ein Projekt von CodeForFire", window.FindControl<TextBlock>("BrandText")?.Text);
+    }
+
+    [AvaloniaTheory]
+    [InlineData("AppIcon")]
+    [InlineData("BrandHelmet")]
+    public void Its_pictures_are_skipped_by_a_screen_reader(string name)
+    {
+        var picture = Open().FindControl<Image>(name);
+
+        Assert.NotNull(picture);
+        Assert.Equal(AccessibilityView.Raw, AutomationProperties.GetAccessibilityView(picture));
+    }
+
+    // 768 px high at 100 %, less a taskbar and the title bar.
+    [AvaloniaFact]
+    public void Fits_a_small_laptop_screen()
+    {
+        _dialer.Result = DialResult.Answered;
+        var window = Open();
+
+        window.Click("TestConnectionButton");
+
+        Assert.Equal("Telefon antwortet. Alles bereit.", window.FindControl<TextBlock>("StatusText")?.Text);
+        Assert.InRange(window.ClientSize.Height, 1, 690);
+    }
+
+    [AvaloniaFact]
+    public void The_brand_line_stays_inside_the_window_below_a_long_error()
+    {
+        _dialer.Result = DialResult.NoResponse;
+        var window = Open();
+        var status = window.FindControl<TextBlock>("StatusText")!;
+
+        window.Click("TestConnectionButton");
+        window.UpdateLayout();
+
+        var brand = window.FindControl<TextBlock>("BrandText");
+        Assert.NotNull(brand);
+        Assert.True(status.Bounds.Height > 30, "The error is expected to wrap.");
+        var top = brand.TranslatePoint(default, window)!.Value.Y;
+        Assert.True(top >= status.TranslatePoint(new Point(0, status.Bounds.Height), window)!.Value.Y);
+        Assert.InRange(top + brand.Bounds.Height, 1, window.ClientSize.Height);
     }
 }

@@ -86,6 +86,7 @@ public sealed class ThemeTests
 
         var placeholder = field.GetVisualDescendants().OfType<TextBlock>().Single(t => t.Name == "PART_Placeholder");
         AssertColor("#8592A3", placeholder.Foreground);
+        Assert.Equal(1, placeholder.Opacity);
 
         // Hover and focus restyle the field, and must not bring Fluent's own colour back.
         var window = (Window)TopLevel.GetTopLevel(field)!;
@@ -94,6 +95,16 @@ public sealed class ThemeTests
         Dispatcher.UIThread.RunJobs();
         Assert.True(field.IsPointerOver);
         AssertColor("#8592A3", placeholder.Foreground);
+    }
+
+    [AvaloniaFact]
+    public void An_empty_port_list_says_so_in_the_muted_colour()
+    {
+        var ports = OpenSettings().FindControl<ComboBox>("PortBox")!;
+
+        var placeholder = ports.GetVisualDescendants().OfType<TextBlock>().Single(t => t.Text == "Kein Port gefunden");
+        AssertColor("#8592A3", placeholder.Foreground);
+        Assert.Equal(1, placeholder.Opacity);
     }
 
     [AvaloniaFact]

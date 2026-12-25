@@ -170,6 +170,13 @@
     <Setter Property="Background" Value="{StaticResource FieldBrush}" />
   </Style>
 
+  <!-- Fluent draws the placeholder at half opacity, too faint for a colour chosen to be read as it
+       is. It sets that inside the template, which only a style with a condition overrides. -->
+  <Style Selector="TextBox[IsReadOnly=False] /template/ TextBlock#PART_Placeholder,
+                   ComboBox[IsEnabled=True] /template/ TextBlock#PlaceholderTextBlock">
+    <Setter Property="Opacity" Value="1" />
+  </Style>
+
   <Style Selector="ComboBox">
     <Setter Property="FontFamily" Value="{StaticResource BodyFont}" />
     <Setter Property="FontSize" Value="{StaticResource FontSizeBody}" />
