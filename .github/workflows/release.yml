@@ -235,7 +235,7 @@ jobs:
 
           **Die Pakete sind nicht signiert.** Beim ersten Start:
           - **Windows**: SmartScreen → „Weitere Informationen“ → „Trotzdem ausführen“.
-          - **macOS**: Rechtsklick auf Freizeichen.app → „Öffnen“ (einmalig bestätigen).
+          - **macOS**: Rechtsklick auf Freizeichen.app → „Öffnen“; ab macOS 15 Systemeinstellungen → „Datenschutz & Sicherheit“ → „Dennoch öffnen“ (einmalig bestätigen).
 
           **Prüfsummen**: \`SHA256SUMS.txt\` – \`sha256sum -c SHA256SUMS.txt\` (Linux) bzw. \`shasum -a 256 -c SHA256SUMS.txt\` (macOS).
           NOTES
