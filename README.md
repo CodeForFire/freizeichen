@@ -155,7 +155,8 @@ and every other program in the ELW can keep emitting plain `tel:` links.
 Prerequisite: the .NET SDK pinned in [`global.json`](global.json) (10.x).
 
 ```sh
-make ci                          # restore (locked), build, test, format check — what CI runs
+make ci                          # restore (locked), build, test, format check
+make brand-check                 # the check CI adds: no brand file edited here (needs the network)
 make run                         # settings window
 make run ARGS=tel:0891234567     # dial window
 make fake-phone                  # a fake DL500A on /dev/rfcomm9 (Linux, needs sudo)

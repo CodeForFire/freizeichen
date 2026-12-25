@@ -17,7 +17,7 @@ build: ## Build everything (Release)
 test: ## Run the tests (FILTER=FullyQualifiedName~Foo to narrow)
 	dotnet test $(SLN) -c Release $(if $(FILTER),--filter "$(FILTER)")
 
-ci: restore ## Reproduce the CI legs locally: build, test, format check
+ci: restore ## Reproduce the CI legs locally: build, test, format check (brand-check needs the network)
 	dotnet build $(SLN) -c Release --no-restore
 	dotnet test $(SLN) -c Release --no-build
 	dotnet format $(SLN) --verify-no-changes --no-restore

@@ -34,7 +34,8 @@ it is read in a command vehicle.
 - `make`, plus Python 3 for the fake phone (Linux only).
 
 ```bash
-make ci                          # restore (locked), build, test, format check: what CI runs
+make ci                          # restore (locked), build, test, format check
+make brand-check                 # the check CI adds: no brand file edited here (needs the network)
 make run                         # settings window
 make run ARGS=tel:0891234567     # dial window
 make help                        # everything else
