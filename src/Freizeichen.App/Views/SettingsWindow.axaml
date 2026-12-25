@@ -31,7 +31,7 @@
                   AutomationProperties.Name="Bluetooth-Port"
                   ItemsSource="{Binding Ports}" SelectedItem="{Binding SelectedPort}"
                   PlaceholderText="Kein Port gefunden" />
-        <Button x:Name="RefreshPortsButton" Grid.Column="1" Content="Aktualisieren" Command="{Binding RefreshPortsCommand}" />
+        <Button x:Name="RefreshPortsButton" Grid.Column="1" Content="AKTUALISIEREN" AutomationProperties.Name="Aktualisieren" Command="{Binding RefreshPortsCommand}" />
       </Grid>
 
       <Grid ColumnDefinitions="*,*" ColumnSpacing="16" RowDefinitions="Auto,Auto">
@@ -43,23 +43,23 @@
       </Grid>
 
       <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,4,0,0">
-        <Button x:Name="SaveButton" Content="Speichern" Classes="signal" Command="{Binding SaveCommand}" />
-        <Button x:Name="TestConnectionButton" Content="Verbindung testen" Command="{Binding TestConnectionCommand}" />
+        <Button x:Name="SaveButton" Content="SPEICHERN" AutomationProperties.Name="Speichern" Classes="signal" Command="{Binding SaveCommand}" />
+        <Button x:Name="TestConnectionButton" Content="VERBINDUNG TESTEN" AutomationProperties.Name="Verbindung testen" Command="{Binding TestConnectionCommand}" />
       </StackPanel>
 
       <TextBlock Classes="overline" Text="TESTANRUF" />
       <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
         <TextBox x:Name="TestNumberBox" AutomationProperties.Name="Rufnummer für den Testanruf"
                  Text="{Binding TestNumber}" PlaceholderText="Rufnummer, z. B. das eigene Handy" />
-        <Button x:Name="TestCallButton" Grid.Column="1" Content="Testanruf" Command="{Binding TestCallCommand}" />
+        <Button x:Name="TestCallButton" Grid.Column="1" Content="TESTANRUF" AutomationProperties.Name="Testanruf" Command="{Binding TestCallCommand}" />
       </Grid>
 
       <TextBlock Classes="overline" Text="TEL:-LINKS" />
       <TextBlock x:Name="IsDefaultText" Text="Freizeichen öffnet tel:-Links." IsVisible="{Binding IsDefaultHandler}" />
       <TextBlock x:Name="NotDefaultText" Classes="secondary" Text="Ein anderes Programm öffnet tel:-Links." IsVisible="{Binding !IsDefaultHandler}" />
       <StackPanel Orientation="Horizontal" Spacing="8">
-        <Button x:Name="MakeDefaultButton" Content="Als Standard festlegen" Command="{Binding MakeDefaultHandlerCommand}" />
-        <Button x:Name="RefreshDefaultButton" Content="Prüfen" Command="{Binding RefreshDefaultHandlerCommand}" />
+        <Button x:Name="MakeDefaultButton" Content="ALS STANDARD FESTLEGEN" AutomationProperties.Name="Als Standard festlegen" Command="{Binding MakeDefaultHandlerCommand}" />
+        <Button x:Name="RefreshDefaultButton" Content="PRÜFEN" AutomationProperties.Name="Prüfen" Command="{Binding RefreshDefaultHandlerCommand}" />
       </StackPanel>
 
       <ProgressBar IsIndeterminate="True" IsVisible="{Binding IsBusy}" Margin="0,8,0,0" />

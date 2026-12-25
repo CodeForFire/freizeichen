@@ -158,6 +158,17 @@ public sealed class SettingsViewModelTests
     }
 
     [Fact]
+    public async Task Names_the_button_as_it_is_written_when_the_system_dialog_decides()
+    {
+        _registration.BecomesDefault = false;
+        var vm = ViewModel();
+
+        await vm.MakeDefaultHandlerCommand.ExecuteAsync(null);
+
+        Assert.Contains("„PRÜFEN“", vm.Status, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public async Task Re_reads_the_handler_state_after_the_user_returns_from_the_os_dialog()
     {
         _registration.BecomesDefault = false;

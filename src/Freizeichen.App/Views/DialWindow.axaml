@@ -24,8 +24,8 @@
                  Text="{Binding Status}" />
       <ProgressBar IsIndeterminate="True" IsVisible="{Binding IsBusy}" />
       <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8" Margin="0,4,0,0">
-        <Button x:Name="CancelButton" Content="Abbrechen" IsCancel="True" Command="{Binding CancelCommand}" />
-        <Button x:Name="DialButton" Content="Wählen" IsDefault="True" Classes="signal" Command="{Binding DialCommand}" />
+        <Button x:Name="CancelButton" Content="ABBRECHEN" AutomationProperties.Name="Abbrechen" IsCancel="True" Command="{Binding CancelCommand}" />
+        <Button x:Name="DialButton" Content="WÄHLEN" AutomationProperties.Name="Wählen" IsDefault="True" Classes="signal" Command="{Binding DialCommand}" />
       </StackPanel>
     </StackPanel>
   </DockPanel>

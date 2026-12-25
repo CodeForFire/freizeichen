@@ -77,16 +77,20 @@ public sealed class SettingsWindowTests
         Assert.False(window.FindControl<TextBlock>("NotDefaultText")?.IsVisible);
     }
 
+    // Some screen readers spell out a word in capitals, so the name stays in normal case.
     [AvaloniaFact]
-    public void Every_button_has_a_name_a_screen_reader_can_say()
+    public void Buttons_are_upper_case_and_read_out_in_normal_case()
     {
-        var window = Open();
+        var buttons = Open().GetLogicalDescendants().OfType<Button>().ToList();
 
-        foreach (var button in window.GetLogicalDescendants().OfType<Button>())
+        Assert.NotEmpty(buttons);
+        Assert.All(buttons, button =>
         {
-            Assert.False(
-                string.IsNullOrWhiteSpace(button.Content as string) && string.IsNullOrWhiteSpace(AutomationProperties.GetName(button)),
-                $"{button.Name} has neither text nor an automation name.");
-        }
+            var label = Assert.IsType<string>(button.Content);
+            var name = AutomationProperties.GetName(button);
+            Assert.Equal(label.ToUpperInvariant(), label);
+            Assert.Equal(label, name, ignoreCase: true);
+            Assert.NotEqual(label, name);
+        });
     }
 }
