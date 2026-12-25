@@ -20,7 +20,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <!-- Lagebuch's fonts (SIL OFL 1.1, see Assets/Fonts/README.md), referenced from Theme/Tokens.axaml. -->
+    <!-- The brand's fonts (SIL OFL 1.1, see Assets/Fonts/README.md), referenced from Theme/Tokens.axaml. -->
     <AvaloniaResource Include="Assets\Fonts\*.ttf" />
     <!-- The windows' icon. The master is Assets/icon.svg; packaging/icon/build-icon-assets.sh renders the rest. -->
     <AvaloniaResource Include="Assets\icon.ico" />

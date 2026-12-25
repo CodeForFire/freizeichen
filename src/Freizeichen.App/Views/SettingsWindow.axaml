@@ -16,7 +16,7 @@
   </Window.Styles>
 
   <DockPanel>
-    <!-- Lagebuch's signal-red brand bar. -->
+    <!-- The signal-red brand bar. -->
     <Border DockPanel.Dock="Top" Height="3" Background="{StaticResource SignalGradientBrush}" />
 
     <StackPanel Margin="24,20,24,24" Spacing="10">
