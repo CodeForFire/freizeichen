@@ -14,12 +14,12 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/dial.png" width="420" alt="Freizeichen fragt: 0891234567 über das Telefon wählen? – Abbrechen oder Wählen" />
+  <img src="docs/screenshots/dial.png" width="420" alt="Freizeichen fragt: 0891234567 über das Telefon wählen? – ABBRECHEN oder WÄHLEN" />
 </p>
 
 Ein Klick auf eine Telefonnummer in [Lagebuch](https://github.com/CodeForFire/lagebuch) – oder in
 jedem anderen Programm, das `tel:`-Links öffnet – zeigt ein kleines Fenster mit der Nummer. Nach
-*Wählen* baut das Telefon den Anruf auf; das Gespräch wird am Telefon geführt.
+*WÄHLEN* baut das Telefon den Anruf auf; das Gespräch wird am Telefon geführt.
 
 Kein Gigaset QuickSync, kein TAPI, keine CSTA-Lizenz, kein Server.
 
@@ -60,7 +60,7 @@ Die Pakete liegen unter [Releases](../../releases).
 |---|---|---|
 | **Windows** (x64) | `freizeichen-<version>-windows-x64.msi` ausführen | SmartScreen → „Weitere Informationen“ → „Trotzdem ausführen“ |
 | **macOS** | `.dmg` öffnen (`arm64` für Apple-Chips, `x64` für Intel), Freizeichen in „Programme“ ziehen | Rechtsklick auf Freizeichen.app → „Öffnen“; ab macOS 15 Systemeinstellungen → „Datenschutz & Sicherheit“ → „Dennoch öffnen“ |
-| **Linux** (x64) | Debian/Ubuntu: `sudo apt install ./freizeichen_<version>_amd64.deb`; sonst `freizeichen-<version>-linux-x64.tar.gz` entpacken | Port mit `rfcomm bind` anlegen, Benutzer in die Gruppe `dialout`; beim `.tar.gz` „Als Standard festlegen“ |
+| **Linux** (x64) | Debian/Ubuntu: `sudo apt install ./freizeichen_<version>_amd64.deb`; sonst `freizeichen-<version>-linux-x64.tar.gz` entpacken | Port mit `rfcomm bind` anlegen, Benutzer in die Gruppe `dialout`; beim `.tar.gz` „ALS STANDARD FESTLEGEN“ |
 
 Die Pakete sind noch nicht signiert. Ob ein Download unverändert ist, zeigt `SHA256SUMS.txt` im
 Release: `sha256sum -c SHA256SUMS.txt` (Linux) bzw. `shasum -a 256 -c SHA256SUMS.txt` (macOS).
@@ -76,10 +76,10 @@ macOS und Linux gekoppelt wird, steht ausführlich in [Bluetooth einrichten](doc
 2. Unter **Bluetooth-Port** den Port des Telefons wählen: unter Windows ein ausgehender
    COM-Port, unter macOS `/dev/cu.…`, unter Linux `/dev/rfcomm0`.
 3. **Ländervorwahl** und, falls die Leitung eine braucht, **Amtsholung** eintragen,
-   **Speichern**.
-4. **Verbindung testen** – „Telefon antwortet. Alles bereit.“ Ein **Testanruf** auf das eigene
+   **SPEICHERN**.
+4. **VERBINDUNG TESTEN** – „Telefon antwortet. Alles bereit.“ Ein **TESTANRUF** auf das eigene
    Handy zeigt, dass auch das Wählen klappt.
-5. **Als Standard festlegen**, damit `tel:`-Links künftig bei Freizeichen landen.
+5. **ALS STANDARD FESTLEGEN**, damit `tel:`-Links künftig bei Freizeichen landen.
 
 Internationale Nummern im eigenen Land werden zur nationalen Form: `tel:+49 89 1234567` wählt
 `0891234567`.
@@ -112,7 +112,7 @@ zum Telefon. Dann lehnt zumindest das DL500A die serielle Verbindung nicht ab, s
 In den Bluetooth-Einstellungen des PCs die Audioverbindung trennen – gekoppelt bleibt das Telefon.
 
 **„Port … nicht gefunden.“** Das Telefon ist nicht (mehr) gekoppelt, oder unter Linux fehlt
-`rfcomm bind`. Koppeln, dann in den Einstellungen **Aktualisieren**.
+`rfcomm bind`. Koppeln, dann in den Einstellungen **AKTUALISIEREN**.
 
 **„Port … ist belegt.“** Ein anderes Programm hält die Schnittstelle offen, oder ein Anruf läuft
 noch.
@@ -126,7 +126,7 @@ Zeile, die Freizeichen sendet:
 
 ```sh
 make fake-phone                     # legt /dev/rfcomm9 an (fragt per sudo), SCENARIO=ok
-make run                            # Einstellungen: /dev/rfcomm9 wählen, „Verbindung testen“
+make run                            # Einstellungen: /dev/rfcomm9 wählen, „VERBINDUNG TESTEN“
 make run ARGS=tel:0891234567        # Wählfenster
 ```
 
@@ -165,7 +165,7 @@ make help                        # everything else
 ```
 
 On Linux the phone appears as a serial port only after `sudo rfcomm bind 0 <phone-mac> 1`.
-*Als Standard festlegen* writes `~/.local/share/applications/freizeichen.desktop`, pointing at the
+*ALS STANDARD FESTLEGEN* writes `~/.local/share/applications/freizeichen.desktop`, pointing at the
 running executable, and makes it the `x-scheme-handler/tel` default with `xdg-mime`. The `.deb`
 (built by `packaging/linux/build-linux.sh`) also installs a system entry under the same name in
 `/usr/share/applications`, so a user entry written later shadows it.

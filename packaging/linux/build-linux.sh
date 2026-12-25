@@ -13,7 +13,7 @@ STAGE="$(mktemp -d)"
 trap 'rm -rf "$STAGE"' EXIT
 mkdir -p "$OUT_DIR"
 
-# The tarball: unpack, start Freizeichen, press "Als Standard festlegen". The button writes the
+# The tarball: unpack, start Freizeichen, press "ALS STANDARD FESTLEGEN". The button writes the
 # user's own desktop entry pointing at wherever the binary was unpacked.
 TAR_ROOT="freizeichen-${VERSION}"
 install -d "$STAGE/tar/$TAR_ROOT"
