@@ -59,7 +59,7 @@ Die Pakete liegen unter [Releases](../../releases).
 | System | Paket | Erster Start |
 |---|---|---|
 | **Windows** (x64) | `freizeichen-<version>-windows-x64.msi` ausführen | SmartScreen → „Weitere Informationen“ → „Trotzdem ausführen“ |
-| **macOS** | `.dmg` öffnen (`arm64` für Apple-Chips, `x64` für Intel), Freizeichen in „Programme“ ziehen | Rechtsklick auf Freizeichen.app → „Öffnen“ |
+| **macOS** | `.dmg` öffnen (`arm64` für Apple-Chips, `x64` für Intel), Freizeichen in „Programme“ ziehen | Rechtsklick auf Freizeichen.app → „Öffnen“; ab macOS 15 Systemeinstellungen → „Datenschutz & Sicherheit“ → „Dennoch öffnen“ |
 | **Linux** (x64) | Debian/Ubuntu: `sudo apt install ./freizeichen_<version>_amd64.deb`; sonst `freizeichen-<version>-linux-x64.tar.gz` entpacken | Port mit `rfcomm bind` anlegen, Benutzer in die Gruppe `dialout`; beim `.tar.gz` „Als Standard festlegen“ |
 
 Die Pakete sind noch nicht signiert. Ob ein Download unverändert ist, zeigt `SHA256SUMS.txt` im
