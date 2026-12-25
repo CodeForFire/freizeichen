@@ -169,12 +169,6 @@ jobs:
           dotnet publish src/Freizeichen.App/Freizeichen.App.csproj -r linux-x64 ${{ env.PUBLISH_FLAGS }}
           "-p:Version=${VERSION}" -o publish
 
-      # build-linux.sh renders the icon theme's sizes with rsvg-convert, which the runner lacks.
-      - name: Install packaging tools
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends librsvg2-bin
-
       - name: Build .deb and .tar.gz
         env:
           VERSION: ${{ needs.version.outputs.version }}
