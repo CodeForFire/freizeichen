@@ -14,6 +14,10 @@ namespace Freizeichen.App.Tests;
 
 public sealed class SettingsWindowTests
 {
+    // A 1920 x 1080 laptop at 150 % is 720 high; a taskbar and the title bar take 80 of that. The
+    // window does not scroll, so it has to fit with an error in it as well.
+    private const double SmallScreen = 640;
+
     private readonly FakeDialer _dialer = new();
     private readonly FakeRegistration _registration = new();
     private readonly FakeSettingsStore _store = new(DialSettings.Default with { PortName = "COM7" });
@@ -117,7 +121,6 @@ public sealed class SettingsWindowTests
         Assert.Equal(AccessibilityView.Raw, AutomationProperties.GetAccessibilityView(picture));
     }
 
-    // 768 px high at 100 %, less a taskbar and the title bar.
     [AvaloniaFact]
     public void Fits_a_small_laptop_screen()
     {
@@ -127,7 +130,7 @@ public sealed class SettingsWindowTests
         window.Click("TestConnectionButton");
 
         Assert.Equal("Telefon antwortet. Alles bereit.", window.FindControl<TextBlock>("StatusText")?.Text);
-        Assert.InRange(window.ClientSize.Height, 1, 690);
+        Assert.InRange(window.ClientSize.Height, 1, SmallScreen);
     }
 
     [AvaloniaFact]
@@ -146,5 +149,6 @@ public sealed class SettingsWindowTests
         var top = brand.TranslatePoint(default, window)!.Value.Y;
         Assert.True(top >= status.TranslatePoint(new Point(0, status.Bounds.Height), window)!.Value.Y);
         Assert.InRange(top + brand.Bounds.Height, 1, window.ClientSize.Height);
+        Assert.InRange(window.ClientSize.Height, 1, SmallScreen);
     }
 }

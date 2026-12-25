@@ -116,8 +116,11 @@
     <Setter Property="BorderBrush" Value="{StaticResource SignalHotBrush}" />
     <Setter Property="Foreground" Value="#FFFFFF" />
   </Style>
+  <!-- On hover the lighter end of the gradient fills the button; white still reads on it. -->
   <Style Selector="Button.signal:pointerover /template/ ContentPresenter#PART_ContentPresenter">
-    <Setter Property="Background" Value="{StaticResource SignalButtonBrush}" />
+    <Setter Property="Background">
+      <SolidColorBrush Color="{StaticResource SignalButtonColor}" />
+    </Setter>
     <Setter Property="BorderBrush" Value="{StaticResource SignalHotBrush}" />
     <Setter Property="Foreground" Value="#FFFFFF" />
   </Style>

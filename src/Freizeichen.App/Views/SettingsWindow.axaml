@@ -11,7 +11,7 @@
         Background="{StaticResource AppBackgroundBrush}">
   <Window.Styles>
     <Style Selector="TextBlock.overline">
-      <Setter Property="Margin" Value="0,14,0,0" />
+      <Setter Property="Margin" Value="0,12,0,0" />
     </Style>
   </Window.Styles>
 
@@ -19,7 +19,8 @@
     <!-- The signal-red brand bar. -->
     <Border DockPanel.Dock="Top" Height="3" Background="{StaticResource SignalGradientBrush}" />
 
-    <StackPanel Margin="24,20,24,24" Spacing="10">
+    <!-- Tight on purpose: the window does not scroll and has to fit 720 px, 1080p at 150 %. -->
+    <StackPanel Margin="24,16,24,16" Spacing="8">
       <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
         <Image x:Name="AppIcon" Source="/Assets/icon-128.png" Width="40" Height="40" VerticalAlignment="Center"
                RenderOptions.BitmapInterpolationMode="HighQuality"

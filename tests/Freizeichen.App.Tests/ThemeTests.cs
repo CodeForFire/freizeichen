@@ -134,6 +134,23 @@ public sealed class ThemeTests
         Assert.Equal(Color.Parse("#D63523"), fill.GradientStops[0].Color);
     }
 
+    [AvaloniaTheory]
+    [InlineData("SaveButton")]
+    [InlineData("TestConnectionButton")]
+    public void A_button_answers_the_mouse(string name)
+    {
+        var window = OpenSettings();
+        var button = window.FindControl<Button>(name)!;
+        var face = button.GetVisualDescendants().OfType<ContentPresenter>().Single(p => p.Name == "PART_ContentPresenter");
+        var before = face.Background;
+
+        window.MouseMove(button.TranslatePoint(new Point(10, 10), window)!.Value);
+        Dispatcher.UIThread.RunJobs();
+
+        Assert.True(button.IsPointerOver);
+        Assert.NotSame(before, face.Background);
+    }
+
     [AvaloniaFact]
     public void Section_titles_are_no_smaller_than_the_brand_allows()
     {
