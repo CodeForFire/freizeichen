@@ -1,7 +1,7 @@
 <Styles xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-  <!-- Lagebuch's styles for the controls Freizeichen uses, after Lagebuch's Theme/Styles.axaml. -->
+  <!-- The styles of the controls Freizeichen uses, on the tokens of the CodeForFire brand. -->
 
   <Styles.Resources>
     <ResourceDictionary>
@@ -17,20 +17,20 @@
   <Style Selector="TextBlock, SelectableTextBlock">
     <Setter Property="FontFamily" Value="{StaticResource BodyFont}" />
     <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
-    <Setter Property="FontSize" Value="14" />
+    <Setter Property="FontSize" Value="{StaticResource FontSizeBody}" />
   </Style>
 
   <!-- Display / heading -->
   <Style Selector="TextBlock.display">
     <Setter Property="FontFamily" Value="{StaticResource DisplayFont}" />
     <Setter Property="FontWeight" Value="Medium" />
-    <Setter Property="FontSize" Value="22" />
+    <Setter Property="FontSize" Value="{StaticResource FontSizeDisplay}" />
   </Style>
 
   <!-- Section / overline label: condensed, tracked-out, muted -->
   <Style Selector="TextBlock.overline">
     <Setter Property="FontFamily" Value="{StaticResource DisplayFont}" />
-    <Setter Property="FontSize" Value="11" />
+    <Setter Property="FontSize" Value="{StaticResource FontSizeSmall}" />
     <Setter Property="FontWeight" Value="SemiBold" />
     <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}" />
     <Setter Property="LetterSpacing" Value="2.5" />
@@ -45,9 +45,9 @@
   <Style Selector="SelectableTextBlock.metric">
     <Setter Property="FontFamily" Value="{StaticResource MonoFont}" />
     <Setter Property="FontWeight" Value="Medium" />
-    <Setter Property="FontSize" Value="28" />
+    <Setter Property="FontSize" Value="{StaticResource FontSizeMetric}" />
     <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
-    <Setter Property="SelectionBrush" Value="#40FF3D2E" />
+    <Setter Property="SelectionBrush" Value="{StaticResource SelectionBrush}" />
   </Style>
 
   <!-- The outcome of a dial or a test; the blocking red when it failed. -->
@@ -60,7 +60,7 @@
 
   <Style Selector="Label">
     <Setter Property="FontFamily" Value="{StaticResource BodyFont}" />
-    <Setter Property="FontSize" Value="13" />
+    <Setter Property="FontSize" Value="{StaticResource FontSizeLabel}" />
     <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}" />
     <Setter Property="Padding" Value="0,0,0,2" />
   </Style>
@@ -70,7 +70,7 @@
        ========================================================= -->
   <Style Selector="Button">
     <Setter Property="FontFamily" Value="{StaticResource DisplayFont}" />
-    <Setter Property="FontSize" Value="13" />
+    <Setter Property="FontSize" Value="{StaticResource FontSizeLabel}" />
     <Setter Property="FontWeight" Value="Medium" />
     <Setter Property="Height" Value="{StaticResource ControlHeight}" />
     <Setter Property="Padding" Value="16,0" />
@@ -91,12 +91,12 @@
     </Setter>
   </Style>
   <Style Selector="Button:pointerover /template/ ContentPresenter#PART_ContentPresenter">
-    <Setter Property="Background" Value="#2C3848" />
+    <Setter Property="Background" Value="{StaticResource HoverBrush}" />
     <Setter Property="BorderBrush" Value="{StaticResource BorderStrongBrush}" />
     <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
   </Style>
   <Style Selector="Button:pressed /template/ ContentPresenter#PART_ContentPresenter">
-    <Setter Property="Background" Value="#161D27" />
+    <Setter Property="Background" Value="{StaticResource PressedBrush}" />
   </Style>
   <Style Selector="Button:pressed">
     <Setter Property="RenderTransform" Value="scale(0.97)" />
@@ -112,12 +112,15 @@
 
   <!-- Primary signal button -->
   <Style Selector="Button.signal">
-    <Setter Property="Background" Value="{StaticResource SignalGradientBrush}" />
+    <Setter Property="Background" Value="{StaticResource SignalButtonBrush}" />
     <Setter Property="BorderBrush" Value="{StaticResource SignalHotBrush}" />
     <Setter Property="Foreground" Value="#FFFFFF" />
   </Style>
+  <!-- On hover the lighter end of the gradient fills the button; white still reads on it. -->
   <Style Selector="Button.signal:pointerover /template/ ContentPresenter#PART_ContentPresenter">
-    <Setter Property="Background" Value="{StaticResource SignalHotBrush}" />
+    <Setter Property="Background">
+      <SolidColorBrush Color="{StaticResource SignalButtonColor}" />
+    </Setter>
     <Setter Property="BorderBrush" Value="{StaticResource SignalHotBrush}" />
     <Setter Property="Foreground" Value="#FFFFFF" />
   </Style>
@@ -125,7 +128,7 @@
     <Setter Property="Background" Value="{StaticResource SignalDeepBrush}" />
   </Style>
   <Style Selector="Button.signal:disabled /template/ ContentPresenter#PART_ContentPresenter">
-    <Setter Property="Background" Value="{StaticResource SignalGradientBrush}" />
+    <Setter Property="Background" Value="{StaticResource SignalButtonBrush}" />
     <Setter Property="BorderBrush" Value="{StaticResource SignalHotBrush}" />
     <Setter Property="Foreground" Value="#FFFFFF" />
   </Style>
@@ -135,14 +138,15 @@
        ========================================================= -->
   <Style Selector="TextBox">
     <Setter Property="FontFamily" Value="{StaticResource BodyFont}" />
-    <Setter Property="FontSize" Value="14" />
+    <Setter Property="FontSize" Value="{StaticResource FontSizeBody}" />
     <Setter Property="MinHeight" Value="{StaticResource ControlHeight}" />
     <Setter Property="Padding" Value="11,7" />
-    <Setter Property="Background" Value="#0C1119" />
+    <Setter Property="Background" Value="{StaticResource FieldBrush}" />
     <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
+    <Setter Property="PlaceholderForeground" Value="{StaticResource TextMutedBrush}" />
     <Setter Property="CaretBrush" Value="{StaticResource SignalBrush}" />
-    <Setter Property="SelectionBrush" Value="#40FF3D2E" />
-    <Setter Property="BorderBrush" Value="{StaticResource HairlineBrush}" />
+    <Setter Property="SelectionBrush" Value="{StaticResource SelectionBrush}" />
+    <Setter Property="BorderBrush" Value="{StaticResource BorderStrongBrush}" />
     <Setter Property="BorderThickness" Value="1" />
     <Setter Property="CornerRadius" Value="{StaticResource RadiusSm}" />
     <!-- With a MinHeight and a Padding, Avalonia top-aligns the text by default; centre it. -->
@@ -157,7 +161,7 @@
   </Style>
   <Style Selector="TextBox:pointerover /template/ Border#PART_BorderElement">
     <Setter Property="BorderBrush" Value="{StaticResource BorderStrongBrush}" />
-    <Setter Property="Background" Value="#0C1119" />
+    <Setter Property="Background" Value="{StaticResource FieldBrush}" />
   </Style>
   <!-- Text inputs show focus on their own edge, on any focus: a click into a field must show where
        the typing goes too. So they take the focus colour on :focus and no adorner. -->
@@ -166,34 +170,39 @@
   </Style>
   <Style Selector="TextBox:focus /template/ Border#PART_BorderElement">
     <Setter Property="BorderBrush" Value="{StaticResource FocusBrush}" />
-    <Setter Property="Background" Value="#0C1119" />
+    <Setter Property="Background" Value="{StaticResource FieldBrush}" />
   </Style>
-  <Style Selector="TextBox /template/ TextBlock#PART_Watermark, TextBox /template/ TextBlock#PART_FloatingWatermark">
-    <Setter Property="Foreground" Value="{StaticResource TextMutedBrush}" />
+
+  <!-- Fluent draws the placeholder at half opacity, too faint for a colour chosen to be read as it
+       is. It sets that inside the template, which only a style with a condition overrides. -->
+  <Style Selector="TextBox[IsReadOnly=False] /template/ TextBlock#PART_Placeholder,
+                   ComboBox[IsEnabled=True] /template/ TextBlock#PlaceholderTextBlock">
+    <Setter Property="Opacity" Value="1" />
   </Style>
 
   <Style Selector="ComboBox">
     <Setter Property="FontFamily" Value="{StaticResource BodyFont}" />
-    <Setter Property="FontSize" Value="14" />
+    <Setter Property="FontSize" Value="{StaticResource FontSizeBody}" />
     <Setter Property="MinHeight" Value="{StaticResource ControlHeight}" />
     <Setter Property="Padding" Value="11,5" />
-    <Setter Property="Background" Value="#0C1119" />
+    <Setter Property="Background" Value="{StaticResource FieldBrush}" />
     <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
-    <Setter Property="BorderBrush" Value="{StaticResource HairlineBrush}" />
+    <Setter Property="BorderBrush" Value="{StaticResource BorderStrongBrush}" />
     <Setter Property="BorderThickness" Value="1" />
     <Setter Property="CornerRadius" Value="{StaticResource RadiusSm}" />
     <Setter Property="PlaceholderForeground" Value="{StaticResource TextMutedBrush}" />
   </Style>
   <Style Selector="ComboBox:pointerover /template/ Border#Background">
     <Setter Property="BorderBrush" Value="{StaticResource BorderStrongBrush}" />
-    <Setter Property="Background" Value="#0C1119" />
+    <Setter Property="Background" Value="{StaticResource FieldBrush}" />
   </Style>
   <Style Selector="ComboBox:focus /template/ Border#Background">
     <Setter Property="BorderBrush" Value="{StaticResource FocusBrush}" />
-    <Setter Property="Background" Value="#0C1119" />
+    <Setter Property="Background" Value="{StaticResource FieldBrush}" />
   </Style>
   <Style Selector="ComboBoxItem">
     <Setter Property="FontFamily" Value="{StaticResource BodyFont}" />
+    <Setter Property="FontSize" Value="{StaticResource FontSizeBody}" />
     <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
     <Setter Property="Padding" Value="11,8" />
   </Style>

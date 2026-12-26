@@ -7,7 +7,7 @@ namespace Freizeichen.App.Tests;
 
 internal static class TestAppBuilder
 {
-    // UseHeadlessDrawing = false keeps the real Skia text backend, so the embedded Lagebuch fonts
+    // UseHeadlessDrawing = false keeps the real Skia text backend, so the embedded brand fonts
     // rasterize and PNG captures for pull requests look like the app.
     public static AppBuilder BuildAvaloniaApp() =>
         AppBuilder.Configure<FreizeichenApp>()

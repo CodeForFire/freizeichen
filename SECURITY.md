@@ -39,7 +39,7 @@ hand it input**. Whatever reaches the phone after `ATD` is executed by the phone
   dial service codes, such as `*21*<number>#`, which sets up call forwarding at the exchange.
 - **Dialling without confirmation.** Every link must go through the confirm window, and a keypress
   in the first second after the window opens must not dial. Any path that places a call without
-  the Lagebuchführer pressing *Wählen* is a vulnerability.
+  the Lagebuchführer pressing *WÄHLEN* is a vulnerability.
 - **The `tel:` registration**, meaning the Windows registry entries, the macOS bundle claim and
   the Linux desktop entry with its `Exec` line. For example, a way for Freizeichen's
   registration to be hijacked, or to hijack another scheme.

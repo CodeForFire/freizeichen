@@ -3,7 +3,7 @@ APP := src/Freizeichen.App/Freizeichen.App.csproj
 SCENARIO ?= ok
 PHONE_PORT ?= /dev/rfcomm9
 
-.PHONY: help restore build test ci format format-check run fake-phone screenshots icon clean
+.PHONY: help restore build test ci format format-check run fake-phone screenshots brand-sync brand-check clean
 
 help: ## Show this help
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-14s %s\n", $$1, $$2}'
@@ -38,8 +38,11 @@ screenshots: ## Regenerate docs/screenshots/*.png for the README (ReadmeScreensh
 	RENDER_OUT=$(CURDIR)/docs/screenshots dotnet test tests/Freizeichen.App.Tests -c Release \
 		--filter "FullyQualifiedName~ReadmeScreenshotTests"
 
-icon: ## Re-render the committed icon derivatives from src/Freizeichen.App/Assets/icon.svg
-	packaging/icon/build-icon-assets.sh
+brand-sync: ## Copy the files listed in brand.json from CodeForFire/brand (after changing its commit)
+	python3 scripts/brand-sync.py
+
+brand-check: ## Fail if a file copied from CodeForFire/brand was edited here, as CI does
+	python3 scripts/brand-sync.py --check
 
 clean: ## Remove build output
 	find src tests -type d \( -name bin -o -name obj \) -prune -exec rm -rf {} +

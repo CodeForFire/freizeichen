@@ -26,8 +26,8 @@ In Frage kommen Tischtelefone und DECT-Basen mit Bluetooth sowie ältere Handys 
 es wirklich können, zeigt erst ein Test. Aktuelle Smartphones bieten meist keine serielle
 Schnittstelle mit AT-Befehlen mehr an.
 
-Ob ein Telefon antwortet, zeigt in den Einstellungen **Verbindung testen**; ob es auch wählt, ein
-**Testanruf**.
+Ob ein Telefon antwortet, zeigt in den Einstellungen **VERBINDUNG TESTEN**; ob es auch wählt, ein
+**TESTANRUF**.
 
 ## Gerät melden
 
