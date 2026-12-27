@@ -38,7 +38,7 @@ screenshots: ## Regenerate docs/screenshots/*.png for the README (ReadmeScreensh
 	RENDER_OUT=$(CURDIR)/docs/screenshots dotnet test tests/Freizeichen.App.Tests -c Release \
 		--filter "FullyQualifiedName~ReadmeScreenshotTests"
 
-brand-sync: ## Copy the files listed in brand.json from CodeForFire/brand (after changing its commit)
+brand-sync: ## Copy the files listed in brand.json from CodeForFire/brand (after changing its version and commit)
 	python3 scripts/brand-sync.py
 
 brand-check: ## Fail if a file copied from CodeForFire/brand was edited here, as CI does
