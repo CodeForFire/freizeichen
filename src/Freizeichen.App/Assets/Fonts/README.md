@@ -13,6 +13,9 @@ Name as stated in its upstream `OFL.txt`.
 
 ## Notes
 
+- The font files and `OFL.txt` are copies from
+  [CodeForFire/brand](https://github.com/CodeForFire/brand), pinned in `brand.json`. Do not edit
+  them here.
 - The Oswald files are **static weight instances** renamed to share the family
   name `Oswald` (OS/2 weight class 500 / 600). The upstream variable font is not
   used because variable-font weight realization fails in the headless Skia text

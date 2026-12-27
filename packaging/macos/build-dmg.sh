@@ -20,9 +20,9 @@ install -d "$APP_DIR/Contents/MacOS" "$APP_DIR/Contents/Resources"
 cp -R "$PUBLISH_DIR"/. "$APP_DIR/Contents/MacOS/"
 chmod +x "$APP_DIR/Contents/MacOS/Freizeichen"
 
-# The Finder and Dock icon. sips cannot read the SVG master, so the .icns comes from its committed
-# 1024 render (packaging/icon/build-icon-assets.sh).
-ICON_PNG="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)/src/Freizeichen.App/Assets/icon-1024.png"
+# The Finder and Dock icon: the white handset on the red tile, ready-made by CodeForFire/brand
+# (brand.json).
+ICON_PNG="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/icon-1024.png"
 ICONSET="$STAGE/Freizeichen.iconset"
 mkdir -p "$ICONSET"
 for s in 16 32 128 256 512; do

@@ -133,7 +133,7 @@ public sealed partial class SettingsViewModel : ObservableObject
             Show(
                 IsDefaultHandler
                     ? "Freizeichen öffnet jetzt tel:-Links."
-                    : "Im Systemdialog Freizeichen für tel:-Links auswählen und danach „Prüfen“ drücken.",
+                    : "Im Systemdialog Freizeichen für tel:-Links auswählen und danach „PRÜFEN“ drücken.",
                 isError: false);
         }
         catch (Exception)

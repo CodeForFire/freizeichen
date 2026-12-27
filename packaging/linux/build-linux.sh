@@ -1,12 +1,9 @@
 #!/usr/bin/env bash
 # Package a linux-x64 publish output as a .tar.gz for any distribution and a .deb for
-# Debian/Ubuntu. Needs dpkg-deb and rsvg-convert (librsvg2-bin). Runs on the ubuntu-latest CI
-# runner.
+# Debian/Ubuntu. Needs dpkg-deb. Runs on the ubuntu-latest CI runner.
 #
 #   build-linux.sh <version> <publish-dir> <out-dir>
 set -euo pipefail
-
-command -v rsvg-convert >/dev/null || { echo "error: rsvg-convert not found (apt install librsvg2-bin)" >&2; exit 1; }
 
 VERSION="$1"
 PUBLISH_DIR="$2"
@@ -16,7 +13,7 @@ STAGE="$(mktemp -d)"
 trap 'rm -rf "$STAGE"' EXIT
 mkdir -p "$OUT_DIR"
 
-# The tarball: unpack, start Freizeichen, press "Als Standard festlegen". The button writes the
+# The tarball: unpack, start Freizeichen, press "ALS STANDARD FESTLEGEN". The button writes the
 # user's own desktop entry pointing at wherever the binary was unpacked.
 TAR_ROOT="freizeichen-${VERSION}"
 install -d "$STAGE/tar/$TAR_ROOT"
@@ -37,16 +34,14 @@ install -d "$ROOT/DEBIAN" "$ROOT/usr/lib/freizeichen" "$ROOT/usr/bin" \
 cp -R "$PUBLISH_DIR"/. "$ROOT/usr/lib/freizeichen/"
 ln -s ../lib/freizeichen/Freizeichen "$ROOT/usr/bin/freizeichen"
 
-# The icon under the name Icon= looks up, one file per size hicolor's index.theme declares (it
-# stops at 512), each rendered from the vector so the handset stays sharp at panel sizes. The
-# scalable copy serves every size the theme does not declare. The publish output carries the
-# master as freizeichen.svg (Freizeichen.App.csproj).
-ICON_SVG="$PUBLISH_DIR/freizeichen.svg"
-for size in 16 22 24 32 48 64 96 128 256 512; do
-  install -d "$ROOT/usr/share/icons/hicolor/${size}x${size}/apps"
-  rsvg-convert -w "$size" -h "$size" "$ICON_SVG" -o "$ROOT/usr/share/icons/hicolor/${size}x${size}/apps/freizeichen.png"
+# The icon under the name Icon= looks up, in the sizes CodeForFire/brand ships (brand.json).
+# Nothing is rendered here: 16 and 24 are drawn by hand for those sizes. The scalable copy serves
+# every other size; the publish output carries it as freizeichen.svg (Freizeichen.App.csproj).
+ICONS="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/icons"
+for size in 16 24 32 48 64 128 256 512; do
+  install -Dm644 "$ICONS/icon-${size}.png" "$ROOT/usr/share/icons/hicolor/${size}x${size}/apps/freizeichen.png"
 done
-install -Dm644 "$ICON_SVG" "$ROOT/usr/share/icons/hicolor/scalable/apps/freizeichen.svg"
+install -Dm644 "$PUBLISH_DIR/freizeichen.svg" "$ROOT/usr/share/icons/hicolor/scalable/apps/freizeichen.svg"
 
 # StartupWMClass is the window's WM_CLASS, which Avalonia takes from the assembly name: it is what
 # ties the running window to this entry, and so to its icon, in the dock and the task switcher.

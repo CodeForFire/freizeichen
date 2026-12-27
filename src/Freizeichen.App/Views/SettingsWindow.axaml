@@ -11,17 +11,25 @@
         Background="{StaticResource AppBackgroundBrush}">
   <Window.Styles>
     <Style Selector="TextBlock.overline">
-      <Setter Property="Margin" Value="0,14,0,0" />
+      <Setter Property="Margin" Value="0,12,0,0" />
     </Style>
   </Window.Styles>
 
   <DockPanel>
-    <!-- Lagebuch's signal-red brand bar. -->
+    <!-- The signal-red brand bar. -->
     <Border DockPanel.Dock="Top" Height="3" Background="{StaticResource SignalGradientBrush}" />
 
-    <StackPanel Margin="24,20,24,24" Spacing="10">
-      <TextBlock Classes="display" Text="Freizeichen" />
-      <TextBlock Classes="secondary" Text="Wählt tel:-Links über ein Bluetooth-Telefon." />
+    <!-- Tight on purpose: the window does not scroll and has to fit 720 px, 1080p at 150 %. -->
+    <StackPanel Margin="24,16,24,16" Spacing="8">
+      <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+        <Image x:Name="AppIcon" Source="/Assets/icon-128.png" Width="40" Height="40" VerticalAlignment="Center"
+               RenderOptions.BitmapInterpolationMode="HighQuality"
+               AutomationProperties.AccessibilityView="Raw" />
+        <StackPanel Grid.Column="1" Spacing="4">
+          <TextBlock Classes="display" Text="Freizeichen" />
+          <TextBlock Classes="secondary" Text="Wählt tel:-Links über ein Bluetooth-Telefon." />
+        </StackPanel>
+      </Grid>
 
       <TextBlock Classes="overline" Text="TELEFON" />
       <TextBlock Classes="secondary" Text="Das Telefon per Bluetooth mit diesem PC koppeln – nicht als Audiogerät verbinden. Sein Port erscheint dann hier." />
@@ -31,7 +39,7 @@
                   AutomationProperties.Name="Bluetooth-Port"
                   ItemsSource="{Binding Ports}" SelectedItem="{Binding SelectedPort}"
                   PlaceholderText="Kein Port gefunden" />
-        <Button x:Name="RefreshPortsButton" Grid.Column="1" Content="Aktualisieren" Command="{Binding RefreshPortsCommand}" />
+        <Button x:Name="RefreshPortsButton" Grid.Column="1" Content="AKTUALISIEREN" AutomationProperties.Name="Aktualisieren" Command="{Binding RefreshPortsCommand}" />
       </Grid>
 
       <Grid ColumnDefinitions="*,*" ColumnSpacing="16" RowDefinitions="Auto,Auto">
@@ -43,28 +51,38 @@
       </Grid>
 
       <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,4,0,0">
-        <Button x:Name="SaveButton" Content="Speichern" Classes="signal" Command="{Binding SaveCommand}" />
-        <Button x:Name="TestConnectionButton" Content="Verbindung testen" Command="{Binding TestConnectionCommand}" />
+        <Button x:Name="SaveButton" Content="SPEICHERN" AutomationProperties.Name="Speichern" Classes="signal" Command="{Binding SaveCommand}" />
+        <Button x:Name="TestConnectionButton" Content="VERBINDUNG TESTEN" AutomationProperties.Name="Verbindung testen" Command="{Binding TestConnectionCommand}" />
       </StackPanel>
 
       <TextBlock Classes="overline" Text="TESTANRUF" />
       <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
         <TextBox x:Name="TestNumberBox" AutomationProperties.Name="Rufnummer für den Testanruf"
                  Text="{Binding TestNumber}" PlaceholderText="Rufnummer, z. B. das eigene Handy" />
-        <Button x:Name="TestCallButton" Grid.Column="1" Content="Testanruf" Command="{Binding TestCallCommand}" />
+        <Button x:Name="TestCallButton" Grid.Column="1" Content="TESTANRUF" AutomationProperties.Name="Testanruf" Command="{Binding TestCallCommand}" />
       </Grid>
 
       <TextBlock Classes="overline" Text="TEL:-LINKS" />
       <TextBlock x:Name="IsDefaultText" Text="Freizeichen öffnet tel:-Links." IsVisible="{Binding IsDefaultHandler}" />
       <TextBlock x:Name="NotDefaultText" Classes="secondary" Text="Ein anderes Programm öffnet tel:-Links." IsVisible="{Binding !IsDefaultHandler}" />
       <StackPanel Orientation="Horizontal" Spacing="8">
-        <Button x:Name="MakeDefaultButton" Content="Als Standard festlegen" Command="{Binding MakeDefaultHandlerCommand}" />
-        <Button x:Name="RefreshDefaultButton" Content="Prüfen" Command="{Binding RefreshDefaultHandlerCommand}" />
+        <Button x:Name="MakeDefaultButton" Content="ALS STANDARD FESTLEGEN" AutomationProperties.Name="Als Standard festlegen" Command="{Binding MakeDefaultHandlerCommand}" />
+        <Button x:Name="RefreshDefaultButton" Content="PRÜFEN" AutomationProperties.Name="Prüfen" Command="{Binding RefreshDefaultHandlerCommand}" />
       </StackPanel>
 
       <ProgressBar IsIndeterminate="True" IsVisible="{Binding IsBusy}" Margin="0,8,0,0" />
       <TextBlock x:Name="StatusText" Classes="status" Classes.error="{Binding IsError}"
                  Text="{Binding Status}" Margin="0,8,0,0" />
+
+      <!-- The helmet is the logo of CodeForFire, not of the app. -->
+      <Border Height="1" Background="{StaticResource HairlineBrush}" />
+      <StackPanel Orientation="Horizontal" Spacing="8">
+        <Image x:Name="BrandHelmet" Source="/Assets/helmet.png" Width="24" Height="24"
+               RenderOptions.BitmapInterpolationMode="HighQuality"
+               AutomationProperties.AccessibilityView="Raw" />
+        <TextBlock x:Name="BrandText" Classes="secondary" Text="Ein Projekt von CodeForFire"
+                   FontSize="{StaticResource FontSizeSmall}" VerticalAlignment="Center" />
+      </StackPanel>
     </StackPanel>
   </DockPanel>
 </Window>

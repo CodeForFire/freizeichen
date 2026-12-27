@@ -117,7 +117,7 @@ trennen.
 
 In den Einstellungen von Freizeichen:
 
-1. **Verbindung testen** – „Telefon antwortet. Alles bereit.“
-2. **Testanruf** auf das eigene Handy – das Telefon wählt.
+1. **VERBINDUNG TESTEN** – „Telefon antwortet. Alles bereit.“
+2. **TESTANRUF** auf das eigene Handy – das Telefon wählt.
 
 Kommt eine Fehlermeldung, hilft die [Fehlerbehebung](../README.md#fehlerbehebung) weiter.
